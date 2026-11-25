@@ -5,6 +5,11 @@ def digitar(numero):
     
 def limpar():
     visor.delete(0, tk.END)
+    global n1, n2, ope, resultado
+    n1 = 0
+    n2 = 0
+    ope = ""
+    resultado = 0
     
 def retirar():
     visor.delete(len(visor.get()) - 1, tk.END)
@@ -13,24 +18,38 @@ def ponto():
     if "." not in visor.get():
         visor.insert(tk.END, ".")
 
-def operacao():
-    num = visor.get()
-    global numero_armazenado
-    numero_armazenado = float(num)
+def operacao(sinal):
+    global n1, ope
+    n1 = float(visor.get())
+    visor.delete(0, tk.END)
+    
+    visor.insert(tk.END, sinal)
+    ope = visor.get()
+    visor.delete(0, tk.END)
 
-    global expressao 
-    expressao = visor.get()
 
 def mostrar():
-    match expressao:
+    global n1, n2, resultado
+    n2 = float(visor.get())
+    
+    match ope:
         case "+":
-            num2 = float(visor.get())
-            global resultado 
-            resultado = (num2 + numero_armazenado)    
-        
+            resultado = n1 + n2
+        case "-":
+            resultado = n1 - n2
+        case "x":
+            resultado = n1 * n2
+        case "÷":
+            if n2 == 0:
+                resultado = "Indefinido: não é possivel dividir por 0"
+            else:
+                resultado = n1 / n2
+
+    if isinstance(resultado, float) and resultado.is_integer():
+        resultado = int(resultado)
+
     visor.delete(0, tk.END)
     visor.insert(tk.END, resultado)
-
     
 janela = tk.Tk()
 janela.title("Calculadora")
@@ -44,11 +63,11 @@ botao_c.grid(row=1, column=0, padx=2, pady=2)
 botao_r = tk.Button(janela, text="⌫", width=6, height=2, command=retirar)
 botao_r.grid(row=1, column=1, padx=2, pady=2)
 
-botao_di = tk.Button(janela, text="÷", width=6, height=2)
-botao_di.grid(row=1, column=2, padx=2, pady=2)
+botao_divisao = tk.Button(janela, text="÷", width=6, height=2, command=lambda: operacao("÷"))
+botao_divisao.grid(row=1, column=2, padx=2, pady=2)
 
-botao_mu = tk.Button(janela, text="x", width=6, height=2)
-botao_mu.grid(row=1, column=3, padx=2, pady=2)
+botao_multi = tk.Button(janela, text="x", width=6, height=2, command=lambda: operacao("x"))
+botao_multi.grid(row=1, column=3, padx=2, pady=2)
 
 botao_7 = tk.Button(janela, text="7", width=6, height=2, command=lambda: digitar("7"))
 botao_7.grid(row=2, column=0, padx=2, pady=2)
@@ -59,8 +78,8 @@ botao_8.grid(row=2, column=1, padx=2, pady=2)
 botao_9 = tk.Button(janela, text="9", width=6, height=2, command=lambda: digitar("9"))
 botao_9.grid(row=2, column=2, padx=2, pady=2)
 
-botao_me = tk.Button(janela, text="-", width=6,  height=2)
-botao_me.grid(row=2, column=3, padx=2, pady=2)
+botao_menos = tk.Button(janela, text="-", width=6,  height=2, command=lambda: operacao("-"))
+botao_menos.grid(row=2, column=3, padx=2, pady=2)
 
 botao_4 = tk.Button(janela, text="4", width=6, height=2, command=lambda: digitar("4"))
 botao_4.grid(row=3, column=0, padx=2, pady=2)
@@ -71,8 +90,8 @@ botao_5.grid(row=3, column=1, padx=2, pady=2)
 botao_6 = tk.Button(janela, text="6", width=6, height=2, command=lambda: digitar("6"))
 botao_6.grid(row=3, column=2, padx=2, pady=2)
 
-botao_ma = tk.Button(janela, text="+", width=6, height=2, command=operacao)
-botao_ma.grid(row=3, column=3, padx=2, pady=2)
+botao_soma = tk.Button(janela, text="+", width=6, height=2, command=lambda: operacao("+"))
+botao_soma.grid(row=3, column=3, padx=2, pady=2)
 
 botao_1 = tk.Button(janela, text="1", width=6, height=2, command=lambda: digitar("1"))
 botao_1.grid(row=4, column=0, padx=2, pady=2)
