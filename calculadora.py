@@ -1,35 +1,63 @@
 import tkinter as tk
 
+# Funções para impedir de digitar no visor
+def liberarVisor():
+    visor.config(state="normal")
+
+def travarVisor():
+    visor.config(state="readonly")
+
+# Inserir os números
 def digitar(numero):
+    liberarVisor()
     visor.insert(tk.END, numero)
-    
+    travarVisor()
+
+# Limpar visor e zerar as variaveis
 def limpar():
-    visor.delete(0, tk.END)
     global n1, n2, ope, resultado
+    liberarVisor()
+    visor.delete(0, tk.END)
+    travarVisor()
+
     n1 = 0
     n2 = 0
     ope = ""
     resultado = 0
-    
-def retirar():
-    visor.delete(len(visor.get()) - 1, tk.END)
 
+# Função de apagar um numero
+def retirar():
+    liberarVisor()
+    visor.delete(len(visor.get()) - 1, tk.END)
+    travarVisor()
+
+# Inserir o ponto e impedir de colocar 2 pontos
 def ponto():
     if "." not in visor.get():
+        liberarVisor()
         visor.insert(tk.END, ".")
-
+        travarVisor()
+# Receber o primeiro número e o sinal
 def operacao(sinal):
     global n1, ope
     n1 = float(visor.get())
+    liberarVisor()
     visor.delete(0, tk.END)
-    
+    travarVisor()
+
+    liberarVisor()
     visor.insert(tk.END, sinal)
     ope = visor.get()
     visor.delete(0, tk.END)
+    travarVisor()
 
-
+# Receber o segundo número e calcular
 def mostrar():
     global n1, n2, resultado
+
+    if visor.get() == "" or ope == "":
+        return
+
     n2 = float(visor.get())
     
     match ope:
@@ -48,8 +76,10 @@ def mostrar():
     if isinstance(resultado, float) and resultado.is_integer():
         resultado = int(resultado)
 
+    liberarVisor()
     visor.delete(0, tk.END)
     visor.insert(tk.END, resultado)
+    travarVisor()
     
 janela = tk.Tk()
 janela.title("Calculadora")
